@@ -1,29 +1,29 @@
-import React, { useState } from 'react';
-import '../App.css'; 
+import { useState } from 'react';
 
+function SpeakerCard({ name, title, imageUrl, bio }) {
+    const [isDetailsVisible, setIsDetailsVisible] = useState(false);
 
-const SpeakerCard = ({ name, title, imageUrl, biography }) => {
-  const [isDetailsVisible, setIsDetailsVisible] = useState(false);
+    const toggleDetails = () => { // Função para alternar a visibilidade dos detalhes
+        setIsDetailsVisible((prev) => !prev); // Alterna o estado anterior - PREV é o estado anterior
+    }
+    
 
-  const handleToggleDetails = () => {
-    setIsDetailsVisible(!isDetailsVisible);
-  };
+    return (
+        <div className="speaker-card">
+            <img src={imageUrl} alt={name}/>
+            <h2>{name}</h2>
+            <p className='titulo'>{title}</p>
 
-  return (
-    <div className="speaker-card">
-      <img src={imageUrl} alt={name} className="image" />
-      <h2>{name}</h2>
-      <h3>{title}</h3>
+            <button onClick={toggleDetails}> 
+                {isDetailsVisible ? 'Ocultar Detalhes' : 'Ver Detalhes'} {/* // Texto do botão muda conforme o estado */}
+            </button>
 
-      {/* Botão que, ao ser clicado, chama a função para mudar o estado */}
-      <button className="button-ver-esconder-detalhes" onClick={handleToggleDetails}>
-        {isDetailsVisible ? 'Esconder Detalhes' : 'Ver Detalhes'}
-      </button>
-
-      {/*A biografia só é mostrada se isDetailsVisible for verdadeiro */}
-      {isDetailsVisible && <p>{biography}</p>}
-    </div>
-  );
-};
+            {isDetailsVisible && ( // Renderiza a biografia apenas se isDetailsVisible for true
+                <p>{bio}</p>
+                )
+            }
+        </div>
+    );
+} 
 
 export default SpeakerCard;

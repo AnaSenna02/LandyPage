@@ -1,61 +1,338 @@
+/* APP.CSS - LAYOUT SIMPLES E ELEGANTE */
 #root {
-  max-width: 1280px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  padding: 0;
 }
 
-
-.speakers-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 30px;
-  padding: 20px;
-  width: 100%; /* Garante que ocupe toda a largura */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Georgia', serif;
+  background-color: #F1EEDA;
+  color: #000000;
+  line-height: 1.6;
 }
-.speaker-card {
+
+.App {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  width: 300px;
 }
 
-.speaker-card .image {
+/* Header */
+header {
+  background-color: #7A9F7A;
+  padding: 1rem 0;
+  position: fixed; /* Fixa o header no topo */
   width: 100%;
-  height: 20rem;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 5%;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu a {
+  color: #F1EEDA;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: #355E3B;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.hero-section {
+  background-image: url('../src/image/papeldeparede.jpg') ;
+  opacity: 50rem; /* Ajuste a opacidade conforme necessário */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #000000;
+}
+.hero-content {
+  background: rgba(255, 255, 255, 0.8); /* Fundo branco com opacidade */
+  padding: 3rem;
+  border-radius: 10px;
+}
+
+.hero-button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1.1rem;
+  background-color: #5b9d65;
+  color: #F1EEDA;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hero-button:hover {
+  background-color: #047d16;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+}
+
+
+
+/* Sections Comuns */
+section {
+  padding: 4rem 2rem;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  color: #355E3B;
+  font-weight: 600;
+}
+
+p{
+  margin-top: 1rem;
+  color: #355E3B;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Sobre Section */
+.sobre-section {
+  background-color: #F1EEDA;
+}
+
+.sobre-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Benefícios */
+.beneficios-section {
+  background-color: #7ea57e;
+  color: #000000;
+}
+
+.beneficios-section .section-title {
+  color: #F1EEDA;
+}
+
+.beneficios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.beneficio-card {
+  background-color: #F1EEDA;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  color: #355E3B;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.beneficio-icon {
+  width: 80px; 
+  height: 80px; 
+  object-fit: contain; /* Mantém a proporção da imagem */
+  margin-bottom: 1rem;
+}
+
+.beneficio-titulo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #355E3B;
+}
+
+.beneficio-descricao {
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+
+/* Agenda Section */
+.agenda-section {
+  background-color: #F1EEDA;
+}
+
+.agenda-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.agenda-item {
+  background-color: #9dca9d;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  color: #000000;
+}
+
+.agenda-hora {
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.agenda-atividade {
+  font-size: 1rem;
+}
+
+/* Equipe Section */
+.equipe-section {
+  background-color: #a0cea0;
+  padding: 4rem 2rem;
+}
+
+.equipe-section .section-title {
+  color: #0b0b0b;
+}
+
+.palestrantes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colunas para desktop */
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Speaker Card */
+.speaker-card {
+  background: #F1EEDA;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+  color: #355E3B;
+}
+
+.speaker-card:hover {
+  transform: translateY(-5px);
+}
+
+.speaker-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  border: 3px solid #7A9F7A;
 }
 
 .speaker-card h2 {
-  margin: 15px 15px 8px 15px;
-  font-size: 1.5rem;
-  color: #589c6e;
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
 }
 
-.speaker-card h3 {
+.speaker-card .titulo {
   font-size: 1.1rem;
-  color: #7f8c8d;
+  margin-bottom: 1rem;
+  color: #7A9F7A;
+  font-weight: 500;
 }
 
-.button-ver-esconder-detalhes {
-  background-color: #97dfac;
-  color: black;
-  height: 5.rem;
+.speaker-card .bio {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.speaker-card button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
   border-radius: 5px;
+  background: #355E3B;
+  color: #F1EEDA;
+  font-weight: 500;
   cursor: pointer;
-  margin: 0 15px 15px 15px;
-  
-  
+  transition: background 0.3s ease;
 }
 
-.speaker-card p {
-  margin: 0 15px 15px 15px;
-  line-height: 1.6;
-  color: #08a145;
+.speaker-card button:hover {
+  background: #2a4a2f;
 }
 
+/* Footer */
+footer {
+  background-color: #608966;
+  color: #878785;
+  text-align: center;
+  margin-top: auto;
+}
 
-
+/* Responsividade */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .beneficios-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .agenda-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .palestrantes {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-menu {
+    display: none;
+  }
+  
+  .menu-toggle {
+    display: block;
+  }
+}
